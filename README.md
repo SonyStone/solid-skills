@@ -7,6 +7,11 @@ Agent skills for [Solid 2](https://docs.solidjs.com), for Claude Code, Codex and
 
 The skills leave Solid's API reference to Solid: `solid-js` ships its own agent skills in `node_modules/solid-js/skills`, matching the installed version.
 
+Related skills by others:
+
+- [Solid Primitives](https://github.com/solidjs-community/solid-primitives/tree/main/.agents/skills/solid-primitives) has its own `solid-primitives` skill, aimed largely at contributors to that repository. It has the same name as the one here, so install only one of them in a project.
+- [`lxsmnsyc/solid-skills`](https://github.com/lxsmnsyc/solid-skills) covers building whole Solid 2 apps: routing, server functions, hydration, forms, testing, migration.
+
 ## Install
 
 In a project:

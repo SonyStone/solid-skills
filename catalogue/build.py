@@ -40,12 +40,13 @@ def main():
         f"(https://github.com/solidjs-community/solid-primitives/tree/{revision}) at `{revision}`. "
         "Every package below targets Solid 2 and is published as `@solid-primitives/<package>`. "
         "Stage is upstream's maturity mark: 0 and 1 are experimental, 3 is stable. "
-        "Names are discovery hints; the README of the version you use is the contract.",
+        "Names are discovery hints; the installed types are the contract.",
         "",
     ]
     if solid_1:
         names = ", ".join(f"`{name}`" for name in solid_1)
-        output += [f"Left out because their latest release supports only Solid 1: {names}.", ""]
+        output += [f"Left out because their latest release supports only Solid 1: {names}. "
+                   "To fetch or load data, use an async `createMemo`; to cancel or retry it, see `async`.", ""]
 
     for category, names in categorize(source, supported).items():
         output += [f"## {category}", "", "| Package | Version | Stage | Purpose | Primitives |",
@@ -132,6 +133,9 @@ def api_names(package):
     for heading in re.findall(r"^## +(.+)$", readme, re.M):
         names += re.findall(r"^<?([A-Za-z_$][\w$]*)", heading.strip("` "))
         names += re.findall(r"`<?([A-Za-z_$][\w$]*)", heading)
+    names += re.findall(r"^#{3,4} +`<?([A-Za-z_$][\w$]*)", readme, re.M)
+    for block in re.findall(rf"import \{{([^}}]*)\}} from [\"']{re.escape(metadata['name'])}[\"']", readme):
+        names += re.findall(r"(?<!type )\b([A-Za-z_$][\w$]*)\b(?=\s*(?:,|$| as ))", block)
     for section in re.findall(r"^## List of variables\n(.*?)(?=^## |\Z)", readme, re.M | re.S):
         names += re.findall(r"^- `([A-Za-z_$][\w$]*)`", section, re.M)
 
