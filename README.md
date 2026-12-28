@@ -29,7 +29,7 @@ git clone --depth 1 https://github.com/solidjs-community/solid-primitives /tmp/s
 python3 catalogue/build.py --source /tmp/solid-primitives
 ```
 
-The script takes versions, categories and exported names from the checkout. It lists packages that need a new or removed description in `catalogue/purposes.json` and utilities that need a group in `catalogue/utilities.json`; edit those by hand and run it again.
+The script takes categories and exported names from the checkout. It lists packages that need a new or removed description in `catalogue/purposes.json` and utilities that need a group in `catalogue/utilities.json`; edit those by hand and run it again.
 
 The catalogue does not bundle package READMEs. An installed package already carries the README for its version, and the skill tells the agent where to read the README of a package that is not installed.
 

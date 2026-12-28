@@ -3,7 +3,7 @@
 
 Usage: python3 catalogue/build.py --source <checkout of solidjs-community/solid-primitives>
 
-Package names, versions, categories and API names come from the checkout. Descriptions come from
+Package names, categories and API names come from the checkout. Descriptions come from
 purposes.json and utility groups from utilities.json; both are written by hand and never changed here.
 """
 
@@ -50,8 +50,8 @@ def main():
                    "for retries, timeouts, or streamed responses, see `async`.", ""]
 
     for category, names in categorize(source, supported).items():
-        output += [f"## {category}", "", "| Package | Version | Stage | Purpose | Primitives |",
-                   "| --- | --- | --- | --- | --- |"]
+        output += [f"## {category}", "", "| Package | Stage | Purpose | Primitives |",
+                   "| --- | --- | --- | --- |"]
         output += [package_row(name, supported[name], purposes.get(name)) for name in names]
         output.append("")
 
@@ -120,7 +120,7 @@ def package_row(name, package, purpose):
     metadata = package[0]
     stage = metadata.get("primitive", {}).get("stage", "–")
     methods = ", ".join(f"`{item}`" for item in api_names(package))
-    return f"| {name} | {metadata['version']} | {stage} | {cell(purpose or metadata['description'])} | {methods} |"
+    return f"| {name} | {stage} | {cell(purpose or metadata['description'])} | {methods} |"
 
 
 def api_names(package):
@@ -153,7 +153,7 @@ def exported_names(code):
 
 
 def utilities_section(package, purpose, groups):
-    output = ["## Utilities package", "", f"`@solid-primitives/utils` {package[0]['version']}. {purpose}", "",
+    output = ["## Utilities package", "", f"`@solid-primitives/utils`. {purpose}", "",
               "| Task | Purpose | Import | Utilities |", "| --- | --- | --- | --- |"]
     for group in groups:
         exports = ", ".join(f"`{name}`" for name in group["exports"])
