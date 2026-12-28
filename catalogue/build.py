@@ -46,7 +46,8 @@ def main():
     if solid_1:
         names = ", ".join(f"`{name}`" for name in solid_1)
         output += [f"Left out because their latest release supports only Solid 1: {names}. "
-                   "To fetch or load data, use an async `createMemo`; to cancel or retry it, see `async`.", ""]
+                   "To fetch data and cancel stale requests, use an async `createMemo` with `onCleanup`; "
+                   "for retries, timeouts, or streamed responses, see `async`.", ""]
 
     for category, names in categorize(source, supported).items():
         output += [f"## {category}", "", "| Package | Version | Stage | Purpose | Primitives |",

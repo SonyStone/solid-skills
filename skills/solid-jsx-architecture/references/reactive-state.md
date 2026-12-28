@@ -113,7 +113,7 @@ const participants = createProjection(() => snapshot.participants, []);
 return { error, ready, messages, participants, send };
 ```
 
-A projection follows a replacement but does not match items, so `<For>` recreates every row. To keep rows with the same ID, reconcile in the setter instead of assigning the array:
+Projecting a store branch follows a replacement without matching items, so fresh objects recreate their `<For>` rows even when the IDs are the same. To keep those rows, reconcile in the setter instead of assigning the array:
 
 ```tsx
 setSnapshot((state) => {

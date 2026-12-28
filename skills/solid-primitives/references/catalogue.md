@@ -2,7 +2,7 @@
 
 Generated on 2026-12-28 from [`solidjs-community/solid-primitives`](https://github.com/solidjs-community/solid-primitives/tree/8e8a06550b19) at `8e8a06550b19`. Every package below targets Solid 2 and is published as `@solid-primitives/<package>`. Stage is upstream's maturity mark: 0 and 1 are experimental, 3 is stable. Names are discovery hints; the installed types are the contract.
 
-Left out because their latest release supports only Solid 1: `fetch`, `resource`. To fetch or load data, use an async `createMemo`; to cancel or retry it, see `async`.
+Left out because their latest release supports only Solid 1: `fetch`, `resource`. To fetch data and cancel stale requests, use an async `createMemo` with `onCleanup`; for retries, timeouts, or streamed responses, see `async`.
 
 ## Inputs
 
